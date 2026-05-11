@@ -108,3 +108,27 @@ sys_lcg_rand(void)
 {
   return lcg_rand();
 }
+
+// Changes the group id of the calling process.
+// The gid is later used by the Israeli lock to decide whether two
+// processes are in the same group.
+uint64
+sys_setgid(void)
+{
+  int gid;
+
+  // Read the first argument passed from userspace.
+  argint(0, &gid);
+
+  // We update only the calling process's gid.
+  myproc()->gid = gid;
+
+  return 0;
+}
+
+// Returns the group id of the calling process.
+uint64
+sys_getgid(void)
+{
+  return myproc()->gid;
+}

@@ -123,6 +123,7 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+  p->gid = 0;               // default group id
   p->state = USED;
 
   // Allocate a trapframe page.
@@ -295,6 +296,10 @@ fork(void)
     return -1;
   }
   np->sz = p->sz;
+
+  // Copy the process group id from the parent to the child.
+  // The child can later change it by calling setgid().
+  np->gid = p->gid;
 
   // copy saved user registers.
   *(np->trapframe) = *(p->trapframe);
