@@ -180,6 +180,15 @@ void            plicinithart(void);
 int             plic_claim(void);
 void            plic_complete(int);
 
+// lcg.c
+// Kernel pseudo-random number generator used by the assignment.
+// lcginit initializes the internal spinlock.
+// lcg_srand sets the seed.
+// lcg_rand returns the next pseudo-random value.
+void            lcginit(void);
+void            lcg_srand(uint);
+uint            lcg_rand(void);
+
 // virtio_disk.c
 void            virtio_disk_init(void);
 void            virtio_disk_rw(struct buf *, int);

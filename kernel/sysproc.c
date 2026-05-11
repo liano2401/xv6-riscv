@@ -89,3 +89,22 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// Reads the seed argument from userspace and passes it to the kernel PRNG.
+uint64
+sys_lcg_srand(void)
+{
+  int seed;
+
+  argint(0, &seed);
+  lcg_srand((uint)seed);
+
+  return 0;
+}
+
+// Returns the next pseudo-random number to userspace.
+uint64
+sys_lcg_rand(void)
+{
+  return lcg_rand();
+}
