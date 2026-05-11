@@ -5,6 +5,9 @@
 #define NLOCKS 15
 #define NPROC 8
 
+#define EXAMPLE_NPROC 15
+#define EXAMPLE_GROUPS 4
+
 struct result {
   int idx;   // child creation index
   int pid;   // process id
@@ -97,6 +100,9 @@ test_errors(void)
       exit(1);
     }
 
+    if(pid < 0)
+      ok = 0;
+
     wait(&status);
 
     if(status != 0)
@@ -136,6 +142,62 @@ test_create_limit(void)
   }
 
   print_result("create limit", ok);
+  return ok;
+}
+
+// Bonus test based on the exact example from the assignment.
+// It creates 15 processes, assigns each one a random gid,
+// and lets them compete for one Israeli lock with favoritism 50.
+int
+test_assignment_example(void)
+{
+  int lock_id = israeli_create(50);
+  int ok = 1;
+
+  if(lock_id < 0){
+    print_result("assignment example", 0);
+    return 0;
+  }
+
+  lcg_srand(getpid());
+
+  for(int i = 0; i < EXAMPLE_NPROC; i++){
+    int pid = fork();
+
+    if(pid == 0){
+      int gid = lcg_rand() % EXAMPLE_GROUPS;
+      setgid(gid);
+
+      if(israeli_acquire(lock_id) < 0)
+        exit(1);
+
+      printf("Process %d (gid=%d) acquired the lock\n",
+             getpid(), getgid());
+
+      sleep(10);
+
+      if(israeli_release(lock_id) < 0)
+        exit(1);
+
+      exit(0);
+    }
+
+    if(pid < 0)
+      ok = 0;
+  }
+
+  for(int i = 0; i < EXAMPLE_NPROC; i++){
+    int status;
+
+    wait(&status);
+    if(status != 0)
+      ok = 0;
+  }
+
+  if(israeli_destroy(lock_id) != 0)
+    ok = 0;
+
+  print_result("assignment example", ok);
   return ok;
 }
 
@@ -202,6 +264,9 @@ run_order_test(int favoritism, int expected_gids[], char *name)
       exit(r.err);
     }
 
+    if(pid < 0)
+      ok = 0;
+
     // Give each child time to reach israeli_acquire() and enter the queue.
     sleep(3);
   }
@@ -230,9 +295,8 @@ run_order_test(int favoritism, int expected_gids[], char *name)
 
   close(pfd[0]);
 
-  for(int i = 0; i < NPROC; i++){
+  for(int i = 0; i < NPROC; i++)
     wait(0);
-  }
 
   if(israeli_destroy(lock_id) != 0)
     ok = 0;
@@ -255,6 +319,10 @@ main(void)
     passed = 0;
 
   if(!test_create_limit())
+    passed = 0;
+
+  // The example-style test from the assignment PDF.
+  if(!test_assignment_example())
     passed = 0;
 
   // With favoritism 0, the lock should behave like FIFO.
