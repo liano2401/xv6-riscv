@@ -189,6 +189,26 @@ void            lcginit(void);
 void            lcg_srand(uint);
 uint            lcg_rand(void);
 
+// israelilock.c
+// Initializes the global Israeli lock table.
+void            israelilockinit(void);
+
+// Creates a new Israeli lock with the given favoritism coefficient.
+// Returns the lock id on success, or -1 on failure.
+int             israeli_create(int);
+
+// Acquires the Israeli lock with the given id.
+// Returns 0 on success, or -1 on failure.
+int             israeli_acquire(int);
+
+// Releases the Israeli lock with the given id.
+// Returns 0 on success, or -1 on failure.
+int             israeli_release(int);
+
+// Destroys the Israeli lock with the given id.
+// Returns 0 on success, or -1 on failure.
+int             israeli_destroy(int);
+
 // virtio_disk.c
 void            virtio_disk_init(void);
 void            virtio_disk_rw(struct buf *, int);

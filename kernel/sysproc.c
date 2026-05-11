@@ -132,3 +132,47 @@ sys_getgid(void)
 {
   return myproc()->gid;
 }
+
+// Reads the favoritism coefficient from userspace and asks the kernel
+// Israeli lock implementation to create a new lock.
+uint64
+sys_israeli_create(void)
+{
+  int favoritism;
+
+  argint(0, &favoritism);
+  return israeli_create(favoritism);
+}
+
+// Reads the lock id from userspace and tries to acquire that Israeli lock.
+// If the lock is busy, the implementation will sleep instead of busy-waiting.
+uint64
+sys_israeli_acquire(void)
+{
+  int lock_id;
+
+  argint(0, &lock_id);
+  return israeli_acquire(lock_id);
+}
+
+// Reads the lock id from userspace and releases the lock.
+// The next owner is chosen according to FIFO plus favoritism.
+uint64
+sys_israeli_release(void)
+{
+  int lock_id;
+
+  argint(0, &lock_id);
+  return israeli_release(lock_id);
+}
+
+// Reads the lock id from userspace and destroys the lock if it is safe
+// to do so.
+uint64
+sys_israeli_destroy(void)
+{
+  int lock_id;
+
+  argint(0, &lock_id);
+  return israeli_destroy(lock_id);
+}
