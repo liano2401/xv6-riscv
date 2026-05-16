@@ -138,6 +138,7 @@ UPROGS=\
 	$U/_lcgtest\
 	$U/_gidtest\
 	$U/_israelitest\
+	$U/_relay_race\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
