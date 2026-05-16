@@ -44,3 +44,7 @@ entry("israeli_create");
 entry("israeli_acquire");
 entry("israeli_release");
 entry("israeli_destroy");
+entry("race_reset");
+entry("race_increment");
+entry("race_score");
+entry("race_winner");

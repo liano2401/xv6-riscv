@@ -214,5 +214,12 @@ void            virtio_disk_init(void);
 void            virtio_disk_rw(struct buf *, int);
 void            virtio_disk_intr(void);
 
+// race.c
+void            raceinit(void);
+int             race_reset(int, int);
+int             race_increment(int);
+int             race_score(int);
+int             race_winner(void);
+
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x)/sizeof((x)[0]))

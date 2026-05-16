@@ -30,6 +30,10 @@ int israeli_create(int);
 int israeli_acquire(int);
 int israeli_release(int);
 int israeli_destroy(int);
+int race_reset(int, int);
+int race_increment(int);
+int race_score(int);
+int race_winner(void);
 
 // ulib.c
 int stat(const char*, struct stat*);

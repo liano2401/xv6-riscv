@@ -28,3 +28,7 @@
 #define SYS_israeli_acquire  27
 #define SYS_israeli_release  28
 #define SYS_israeli_destroy  29
+#define SYS_race_reset       30
+#define SYS_race_increment   31
+#define SYS_race_score       32
+#define SYS_race_winner      33
